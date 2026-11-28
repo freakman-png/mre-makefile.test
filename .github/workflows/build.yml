@@ -1,0 +1,29 @@
+# Положите этот файл в репозиторий как .github/workflows/build.yml
+# Репозиторий = форк mre-makefile (gtrxAC) + railrun.c в папке с исходниками проекта.
+name: build-vxp
+
+on:
+  workflow_dispatch:      # ручной запуск кнопкой "Run workflow"
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y make python3 binutils-arm-none-eabi gcc-arm-none-eabi
+
+      - name: Build
+        run: make
+
+      - name: Upload vxp
+        uses: actions/upload-artifact@v4
+        with:
+          name: railrun-vxp
+          path: "**/*.vxp"
+          if-no-files-found: error
