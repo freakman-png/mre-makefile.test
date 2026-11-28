@@ -210,18 +210,17 @@ static void frame_cb(VMINT tid) {
     vm_graphic_flush_layer(&layer_h, 1);
 }
 
-static VMINT key_cb(VMINT ev, VMINT key) {
-    if (ev != VM_KEY_EVENT_DOWN) return 0;
-    if (key == VM_KEY_RIGHT_SOFTKEY) { vm_exit_app(); return 0; }
-    if (state != 1) { if (key == VM_KEY_OK || key == VM_KEY_NUM5) { reset(); state = 1; } return 0; }
+static void key_cb(VMINT ev, VMINT key) {
+    if (ev != VM_KEY_EVENT_DOWN) return;
+    if (key == VM_KEY_RIGHT_SOFTKEY) { vm_exit_app(); return; }
+    if (state != 1) { if (key == VM_KEY_OK || key == VM_KEY_NUM5) { reset(); state = 1; } return; }
     if ((key == VM_KEY_LEFT || key == VM_KEY_NUM4) && lane > 0) lane--;
     else if ((key == VM_KEY_RIGHT || key == VM_KEY_NUM6) && lane < 2) lane++;
     else if ((key == VM_KEY_UP || key == VM_KEY_NUM2) && jy == 0) { vy = 9; jy = 1; slide = 0; }
     else if (key == VM_KEY_DOWN || key == VM_KEY_NUM8) { slide = 14; if (jy > 0) vy = -9; }
-    return 0;
 }
 
-static void sysevt(VMINT ev) {
+static void sysevt(VMINT ev, VMINT param) {
     switch (ev) {
     case VM_MSG_CREATE:
     case VM_MSG_ACTIVE:
